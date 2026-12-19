@@ -1,0 +1,26 @@
+# Variables de entorno (contraseñas): nunca a GitHub
+.env
+.env.*
+!.env.example
+
+# Dependencias
+node_modules/
+
+# Builds de Astro
+frontend/dist/
+frontend/.astro/
+
+# Fotos subidas por la app (son tuyas, no del código)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
