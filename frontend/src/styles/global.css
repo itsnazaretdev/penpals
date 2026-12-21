@@ -1,0 +1,30 @@
+:root {
+  --paper: #fdf6ee;
+  --card: #fffaf5;
+  --ink: #6b4a5e;
+  --pink: #f6cfdc;
+  --pink-strong: #e7a9c0;
+  --lilac: #e0d4f3;
+  --ocean: #e3f0f7;
+  --airmail-red: #d6455b;
+  --airmail-blue: #2f5fa8;
+
+  --font-hand: 'Caveat', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 1px 1px, #ecdccf 1px, transparent 0) 0 0 / 18px 18px,
+    var(--paper);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-hand);
+  font-weight: 700;
+}

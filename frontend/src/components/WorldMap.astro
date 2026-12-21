@@ -1,0 +1,113 @@
+---
+// Mapa pastel en SVG con d3. Los datos se piden a la API desde el navegador
+// (en la etiqueta script de abajo), así el mapa siempre muestra el estado actual de las cartas.
+---
+
+<div class="frame" id="map-frame">
+  <svg id="world-map" viewBox="0 0 960 500" role="img" aria-label="Mapa del mundo con tus penpals"></svg>
+  <div class="postcard" id="map-postcard" hidden></div>
+  <p class="message" id="map-message">Cargando tu mapa…</p>
+  <p class="hint">Arrastra o pellizca para hacer zoom</p>
+</div>
+
+<style>
+  .frame {
+    position: relative;
+    background: var(--card);
+    border: 2px solid var(--pink);
+    border-radius: 20px;
+    padding: 0.6rem;
+    box-shadow: 0 6px 18px #6b4a5e14;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    touch-action: none;
+  }
+
+  .hint, .message {
+    text-align: center;
+    font-size: 0.85rem;
+    margin: 0.4rem 0 0;
+  }
+
+  .hint { opacity: 0.7; }
+  .message:empty { display: none; }
+
+  .postcard {
+    position: absolute;
+    min-width: 190px;
+    max-width: 230px;
+    padding: 0.6rem 0.75rem;
+    background: var(--card);
+    border: 2px dashed var(--pink-strong);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px #6b4a5e30;
+    transform: translate(-50%, calc(-100% - 18px));
+    pointer-events: none;
+  }
+
+  /* Los elementos que crea d3 no llevan el atributo de Astro, por eso :global() */
+  .postcard :global(.stamp) {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 28px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    background: var(--lilac);
+    border: 2px dotted #fff;
+    outline: 1px solid var(--lilac);
+  }
+
+  .postcard :global(h3) { font-size: 1.5rem; margin: 0; }
+  .postcard :global(p) { margin: 0.1rem 0; font-size: 0.82rem; }
+  .postcard :global(.status) { font-weight: 700; }
+
+  svg :global(.country) {
+    stroke: var(--card);
+    stroke-width: 0.6;
+    vector-effect: non-scaling-stroke;
+  }
+  svg :global(.country.has-penpal) {
+    stroke: #d98aa6;
+    stroke-width: 1.2;
+  }
+  svg :global(.graticule) {
+    fill: none;
+    stroke: #c9dfeb;
+    stroke-width: 0.5;
+    stroke-dasharray: 2 3;
+    vector-effect: non-scaling-stroke;
+  }
+  svg :global(.route-blue),
+  svg :global(.route-red) {
+    fill: none;
+    stroke-width: 2.6;
+    vector-effect: non-scaling-stroke;
+  }
+  svg :global(.route-blue) { stroke: var(--airmail-blue); opacity: 0.85; }
+  svg :global(.route-red) { stroke: var(--airmail-red); stroke-dasharray: 7 7; }
+  svg :global(.pin) { cursor: pointer; }
+  svg :global(.pin circle) {
+    stroke: #fff;
+    stroke-width: 2;
+    filter: drop-shadow(0 2px 3px #6b4a5e55);
+  }
+</style>
+
+<script>
+  import { drawMap } from '../lib/worldMap.js';
+
+  drawMap({
+    frame: document.getElementById('map-frame'),
+    svgElement: document.getElementById('world-map'),
+    postcard: document.getElementById('map-postcard'),
+    message: document.getElementById('map-message')
+  });
+</script>

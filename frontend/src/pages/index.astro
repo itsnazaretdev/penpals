@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WorldMap from '../components/WorldMap.astro';
+import { STATUS } from '../lib/status.js';
+
+// La leyenda se genera a partir de STATUS: si añades un estado, aparece solo
+const legend = Object.values(STATUS);
+---
+
+<Layout title="Mi mapa de cartas">
+  <header>
+    <h1>Mi mapa de cartas</h1>
+    <p>Pulsa un sobre para ver la postal</p>
+    <ul class="legend">
+      {legend.map(({ label, color }) => (
+        <li style={`--dot: ${color}`}>{label}</li>
+      ))}
+    </ul>
+  </header>
+
+  <main>
+    <WorldMap />
+  </main>
+</Layout>
+
+<style>
+  header {
+    text-align: center;
+    padding: 1.2rem 1rem 0.4rem;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    margin: 0;
+  }
+
+  header p {
+    margin: 0.2rem 0 0;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1rem;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+  }
+
+  .legend li::before {
+    content: '';
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 5px;
+    vertical-align: -1px;
+    border-radius: 50%;
+    background: var(--dot);
+    border: 1px solid #0002;
+  }
+
+  main {
+    max-width: 1000px;
+    margin: 0.8rem auto 2rem;
+    padding: 0 0.8rem;
+  }
+</style>
